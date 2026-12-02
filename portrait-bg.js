@@ -19,7 +19,9 @@ var sprites=null,spSize=16;
 var ptr={x:-9999,y:-9999,on:false};
 var t=reduce?100:0,last=0,running=false,revealed=false,root=document.documentElement;
 function reveal(){if(revealed)return;revealed=true;root.classList.remove('intro')}
-if(reduce)reveal();
+/* portrait stays alone on screen for HOLD ms after it has fully formed, then the front page appears */
+var HOLD=5000,holdTimer=0;
+function holdThenReveal(){if(holdTimer||revealed)return;holdTimer=setTimeout(reveal,HOLD)}
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
@@ -97,8 +99,8 @@ function kick(){
 function loop(now){
   if(document.hidden){running=false;return}
   var dt=Math.min((now-last)/1000,.05); last=now; t+=dt;
-  if(!revealed&&t>REVEAL)reveal();
   var settled=t>SETTLE;
+  if(settled)holdThenReveal();
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H); ctx.globalAlpha=1;
   var cx=W/2, cy=H*.46, R=Math.min(W,H)*(W<H?.36:.3);
@@ -139,12 +141,12 @@ function loop(now){
   }
   ctx.globalAlpha=1;
   /* keep animating only while something is moving; otherwise the finished portrait stays as a still image */
-  if(!settled||ptr.on||moving){requestAnimationFrame(loop)}else{running=false;reveal()}
+  if(!settled||ptr.on||moving){requestAnimationFrame(loop)}else{running=false;holdThenReveal()}
 }
 
 /* pointer / touch makes the digits scatter a little */
 addEventListener('pointermove',function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true;if(t>SETTLE)kick()},{passive:true});
-addEventListener('pointerdown',function(e){if(t>1)reveal();ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true;if(t>SETTLE)kick()},{passive:true});
+addEventListener('pointerdown',function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true;if(t>SETTLE)kick()},{passive:true});
 function off(){ptr.on=false;ptr.x=ptr.y=-9999;kick()}
 addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')off()},{passive:true});
 addEventListener('pointercancel',off,{passive:true});
@@ -170,5 +172,5 @@ img.onload=function(){
 };
 img.onerror=reveal;
 img.src=SRC;
-setTimeout(reveal,4000);   /* safety: never keep the page hidden */
+setTimeout(reveal,15000);   /* safety only: never keep the page hidden if something fails */
 })();
