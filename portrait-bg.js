@@ -15,7 +15,7 @@ var IW=360,IH=450,TAU=Math.PI*2,LEVELS=16;
 var MORPH_START=0.9, REVEAL=2.4, SETTLE=MORPH_START+3.4;   /* seconds */
 var W=0,H=0,dpr=1,N=0,gs=10,ready=false,imgData=null;
 var tx,ty,ci,gl,rnd,dly,dur,sgn,sth,syy,srr,scx,scy,ox,oy,dl2;
-var sprites=null,spSize=16;
+var sprites=null,spSize=16,under=null,ux=0,uy=0,uw=0,uh=0;
 var ptr={x:-9999,y:-9999,on:false};
 var t=reduce?100:0,last=0,running=false,revealed=false,root=document.documentElement;
 function reveal(){if(revealed)return;revealed=true;root.classList.remove('intro')}
@@ -34,7 +34,7 @@ function buildSprites(){
     for(var l=0;l<LEVELS;l++){
       var s=document.createElement('canvas'); s.width=s.height=spSize;
       var x=s.getContext('2d'), k=l/(LEVELS-1);
-      x.fillStyle='rgb('+Math.round(120+135*k)+','+Math.round(62+166*Math.pow(k,1.1))+','+Math.round(18+150*Math.pow(k,1.6))+')';
+      x.fillStyle='rgb('+Math.round(105+150*k)+','+Math.round(58+172*Math.pow(k,1.1))+','+Math.round(20+130*Math.pow(k,1.6))+')';
       x.font='700 '+Math.round(spSize*.95)+'px "Courier New",Courier,monospace';
       x.textAlign='center'; x.textBaseline='middle';
       x.fillText(g?'1':'0',spSize/2,spSize/2+spSize*.04);
@@ -43,41 +43,80 @@ function buildSprites(){
   }
 }
 
+/* cleaned + sharpened gold-tone copy of the photo, drawn faintly under the digits so face / flower / clothes are true to the picture */
+function makeUnder(){
+  var n=IW*IH, lum=new Float32Array(n), bl=new Float32Array(n), d=imgData, i,x,y,dx,dy;
+  for(i=0;i<n;i++)lum[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
+  function box(src,dst,r){
+    for(y=0;y<IH;y++)for(x=0;x<IW;x++){var s=0,c=0;
+      for(dy=-r;dy<=r;dy++){var yy=y+dy;if(yy<0||yy>=IH)continue;for(dx=-r;dx<=r;dx++){var xx=x+dx;if(xx<0||xx>=IW)continue;s+=src[yy*IW+xx];c++}}
+      dst[y*IW+x]=s/c}
+  }
+  var sm=new Float32Array(n); box(lum,sm,1); box(sm,bl,3);
+  under=document.createElement('canvas'); under.width=IW; under.height=IH;
+  var u=under.getContext('2d'), im=u.createImageData(IW,IH), o=im.data;
+  for(i=0;i<n;i++){
+    var v=sm[i]+1.0*(sm[i]-bl[i]);
+    var px=i%IW, py=(i/IW)|0, fe=Math.min(px,IW-1-px,py,IH-1-py)/(IW*.07);
+    var L=clamp((v-.08)/.42,0,1); L=Math.pow(L,.72)*clamp(fe,0,1);
+    o[i*4]=Math.round(255*L); o[i*4+1]=Math.round(205*Math.pow(L,1.15)); o[i*4+2]=Math.round(115*Math.pow(L,1.9)); o[i*4+3]=255;
+  }
+  u.putImageData(im,0,0);
+}
+
 function build(){
   var mobile=Math.min(innerWidth,innerHeight)<700;
   W=innerWidth; H=innerHeight;
-  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
   cv.style.width=W+'px'; cv.style.height=H+'px';
-  /* always fit the WHOLE portrait inside the screen (never crop), centred, on any phone/tablet/desktop */
+  /* whole portrait always fits the screen */
   var sc=Math.min(W*.98/IW,H*.92/IH);
-  var ix0=(W-IW*sc)/2, iy0=(H-IH*sc)/2;
-  var c0=clamp(Math.floor(-ix0/sc),0,IW-1), c1=clamp(Math.ceil((W-ix0)/sc),1,IW);
-  var visArea=(c1-c0)*sc*Math.min(IH*sc,H);
-  N=Math.round(clamp(visArea/(mobile?30:34),mobile?4500:6000,mobile?7500:10000));
-  var cell=Math.sqrt(visArea/N);
-  gs=clamp(cell*1.3,5,15);
+  var cs=Math.max(3,Math.sqrt(IW*sc*IH*sc/(mobile?14000:18000)));   /* grid cell in screen px */
+  gs=clamp(cs*1.5,4.5,13);
   spSize=Math.ceil(gs*dpr*1.5); buildSprites();
-
-  var cols=c1-c0, tot=cols*IH, cum=new Float32Array(tot), sum=0, d=imgData, i, j, k;
-  for(j=0;j<IH;j++)for(i=0;i<cols;i++){
-    k=(j*IW+c0+i)*4;
-    var l=clamp(((d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255-.04)/.58,0,1);
-    sum+=l<.04?0:Math.pow(l,.85)+.05; cum[j*cols+i]=sum;
+  ux=(W-IW*sc)/2; uy=(H-IH*sc)/2; uw=IW*sc; uh=IH*sc;
+  var gw=Math.floor(IW*sc/cs), gh=Math.floor(IH*sc/cs), step=cs/sc;
+  var gx0=(W-gw*cs)/2, gy0=(H-gh*cs)/2;
+  var d=imgData, i,j,k,x,y,A=new Float32Array(gw*gh);
+  /* 1. average the photo inside every cell (removes the grain) */
+  for(j=0;j<gh;j++)for(i=0;i<gw;i++){
+    var x0=Math.floor(i*step),x1=Math.max(x0+1,Math.floor((i+1)*step)),y0=Math.floor(j*step),y1=Math.max(y0+1,Math.floor((j+1)*step)),s=0,n=0;
+    for(y=y0;y<y1&&y<IH;y++)for(x=x0;x<x1&&x<IW;x++){k=(y*IW+x)*4;s+=d[k]*.299+d[k+1]*.587+d[k+2]*.114;n++}
+    A[j*gw+i]=n?s/n/255:0;
   }
+  /* 2. sharpen local detail (eyes, mouth, flower, clothing pattern) */
+  var B=new Float32Array(gw*gh),V=new Float32Array(gw*gh),R2=2,vals=[];
+  for(j=0;j<gh;j++)for(i=0;i<gw;i++){
+    var sm=0,cn=0;
+    for(var dj=-R2;dj<=R2;dj++){var jj=j+dj;if(jj<0||jj>=gh)continue;for(var di=-R2;di<=R2;di++){var ii=i+di;if(ii<0||ii>=gw)continue;sm+=A[jj*gw+ii];cn++}}
+    B[j*gw+i]=sm/cn;
+    var v=A[j*gw+i]+1.1*(A[j*gw+i]-B[j*gw+i]); V[j*gw+i]=v; if(v>.05)vals.push(v);
+  }
+  vals.sort(function(a,b){return a-b});
+  var hi=vals.length?vals[Math.floor(vals.length*.985)]:1; if(hi<.25)hi=.25;
+  /* 3. one digit per bright cell */
+  var list=[];
+  for(j=0;j<gh;j++)for(i=0;i<gw;i++){
+    var L=clamp((V[j*gw+i]-.035)/(hi-.035),0,1);
+    if(L<.04)continue;
+    var bt=([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(j&3)*4+(i&3)]+.5)/16;   /* ordered dither: dark areas get fewer digits */
+    if(Math.min(1,L*2.6)<=bt)continue;
+    list.push(i,j,Math.pow(L,.8));
+  }
+  var cnt=list.length/3, order=new Uint32Array(cnt);
+  for(i=0;i<cnt;i++)order[i]=i;
+  for(i=cnt-1;i>0;i--){var q=(Math.random()*(i+1))|0,tmp=order[i];order[i]=order[q];order[q]=tmp}
+  N=cnt;
   tx=new Float32Array(N);ty=new Float32Array(N);ci=new Uint8Array(N);gl=new Uint8Array(N);
   rnd=new Float32Array(N);dly=new Float32Array(N);dur=new Float32Array(N);sgn=new Float32Array(N);
   sth=new Float32Array(N);syy=new Float32Array(N);srr=new Float32Array(N);scx=new Float32Array(N);scy=new Float32Array(N);
   ox=new Float32Array(N);oy=new Float32Array(N);dl2=new Float32Array(N);
   var golden=Math.PI*(3-Math.sqrt(5)), cx=W/2, cy=H*.46, far=Math.max(W,H);
   for(i=0;i<N;i++){
-    var r=Math.random()*sum, lo=0, hi=tot-1;
-    while(lo<hi){var m=(lo+hi)>>1; if(cum[m]<r)lo=m+1; else hi=m}
-    var pj=(lo/cols)|0, pi=lo-pj*cols;
-    k=(pj*IW+c0+pi)*4;
-    var ll=clamp(((d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255-.04)/.58,0,1);
-    ci[i]=clamp(Math.floor(Math.min(1,Math.pow(ll,.5)*1.15)*LEVELS),0,LEVELS-1);
-    tx[i]=ix0+(c0+pi+Math.random())*sc; ty[i]=iy0+(pj+Math.random())*sc;
+    var o=order[i]*3, gi=list[o], gj=list[o+1], Lv=list[o+2];
+    tx[i]=gx0+(gi+.5+(Math.random()-.5)*.35)*cs; ty[i]=gy0+(gj+.5+(Math.random()-.5)*.35)*cs;
+    ci[i]=clamp(Math.floor(Math.min(1,Math.pow(Lv,.75)*1.05)*LEVELS),0,LEVELS-1);
     gl[i]=Math.random()<.5?1:0;
     rnd[i]=Math.random();
     dly[i]=(ty[i]/H)*.7+Math.random()*.5;
@@ -104,6 +143,8 @@ function loop(now){
   if(settled)holdThenReveal();
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H); ctx.globalAlpha=1;
+  var ua=clamp((t-(MORPH_START+1.8))/1.8,0,1);
+  if(under&&ua>0){ctx.globalAlpha=ua*.7; ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(under,ux,uy,uw,uh); ctx.globalAlpha=1}
   var cx=W/2, cy=H*.46, R=Math.min(W,H)*(W<H?.36:.3);
   var ang=t*.85, ca=Math.cos(ang), sa=Math.sin(ang), cb=Math.cos(.35), sb=Math.sin(.35);
   var breathe=1+Math.sin(t*1.6)*.025, pa=1, i, rp=ptr.on?(Math.min(W,H)<700?55:80):0, rp2=rp*rp, moving=0;
@@ -169,7 +210,7 @@ img.onload=function(){
   var c=document.createElement('canvas'); c.width=IW; c.height=IH;
   var x=c.getContext('2d'); x.drawImage(img,0,0,IW,IH);
   try{imgData=x.getImageData(0,0,IW,IH).data}catch(e){reveal();return}
-  build();
+  makeUnder(); build();
 };
 img.onerror=reveal;
 img.src=SRC;
