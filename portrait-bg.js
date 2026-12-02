@@ -49,20 +49,21 @@ function build(){
   dpr=Math.min(window.devicePixelRatio||1,1.5);
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
   cv.style.width=W+'px'; cv.style.height=H+'px';
-  var sc=H/IH; if(W/H<.75)sc=Math.max(W/(IW*.9),.85*H/IH);
+  /* always fit the WHOLE portrait inside the screen (never crop), centred, on any phone/tablet/desktop */
+  var sc=Math.min(W*.98/IW,H*.92/IH);
   var ix0=(W-IW*sc)/2, iy0=(H-IH*sc)/2;
   var c0=clamp(Math.floor(-ix0/sc),0,IW-1), c1=clamp(Math.ceil((W-ix0)/sc),1,IW);
   var visArea=(c1-c0)*sc*Math.min(IH*sc,H);
-  N=Math.round(clamp(visArea/(mobile?60:46),mobile?2500:4000,mobile?4500:8000));
+  N=Math.round(clamp(visArea/(mobile?30:34),mobile?4500:6000,mobile?7500:10000));
   var cell=Math.sqrt(visArea/N);
-  gs=clamp(cell*1.45,6,15);
+  gs=clamp(cell*1.3,5,15);
   spSize=Math.ceil(gs*dpr*1.5); buildSprites();
 
   var cols=c1-c0, tot=cols*IH, cum=new Float32Array(tot), sum=0, d=imgData, i, j, k;
   for(j=0;j<IH;j++)for(i=0;i<cols;i++){
     k=(j*IW+c0+i)*4;
-    var l=(d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255;
-    sum+=l<.06?0:Math.pow(l,.6)+.04; cum[j*cols+i]=sum;
+    var l=clamp(((d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255-.04)/.58,0,1);
+    sum+=l<.04?0:Math.pow(l,.85)+.05; cum[j*cols+i]=sum;
   }
   tx=new Float32Array(N);ty=new Float32Array(N);ci=new Uint8Array(N);gl=new Uint8Array(N);
   rnd=new Float32Array(N);dly=new Float32Array(N);dur=new Float32Array(N);sgn=new Float32Array(N);
@@ -74,7 +75,7 @@ function build(){
     while(lo<hi){var m=(lo+hi)>>1; if(cum[m]<r)lo=m+1; else hi=m}
     var pj=(lo/cols)|0, pi=lo-pj*cols;
     k=(pj*IW+c0+pi)*4;
-    var ll=(d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255;
+    var ll=clamp(((d[k]*.299+d[k+1]*.587+d[k+2]*.114)/255-.04)/.58,0,1);
     ci[i]=clamp(Math.floor(Math.min(1,Math.pow(ll,.5)*1.15)*LEVELS),0,LEVELS-1);
     tx[i]=ix0+(c0+pi+Math.random())*sc; ty[i]=iy0+(pj+Math.random())*sc;
     gl[i]=Math.random()<.5?1:0;

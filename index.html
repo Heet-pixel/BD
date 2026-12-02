@@ -1,837 +1,181 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Happy Birthday, My Bestie!</title>
-    <meta name="theme-color" content="#000000" />
-    <link
-      rel="preload"
-      as="image"
-      href="images/hero.jpg"
-      fetchpriority="high"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap"
-    /></noscript>
-    <script>
-      document.documentElement.classList.add("intro");
-      setTimeout(function () {
-        document.documentElement.classList.remove("intro");
-      }, 15000);
-    </script>
-    <style>
-      :root {
-        --gold: #ffb52e;
-        --gold2: #ffd36b;
-        --bg: #070605;
-        --card: #14100a;
-        --txt: #f5ecd9;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: #000;
-        color: var(--txt);
-        font-family: Poppins, system-ui, sans-serif;
-        font-weight: 300;
-      }
-      #pbg {
-        position: fixed;
-        left: 0;
-        top: 0;
-        z-index: 0;
-        pointer-events: none;
-        opacity: 0.85;
-        background: #000;
-        transition: opacity 1s;
-      }
-      html.intro #pbg {
-        opacity: 1;
-      }
-      main {
-        transition: opacity 0.8s ease;
-      }
-      html.intro main {
-        opacity: 0;
-        pointer-events: none;
-      }
-      html.intro #bg {
-        opacity: 0;
-      }
-      #bg {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-      }
-      main {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 560px;
-        margin: 0 auto;
-        background: radial-gradient(
-          120% 60% at 50% 100%,
-          rgba(42, 26, 5, 0.3) 0,
-          rgba(7, 6, 5, 0.12) 60%
-        );
-      }
-      nav {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 20px;
-        background: linear-gradient(#000c, #0000);
-        font-family: "Great Vibes", cursive;
-        font-size: 22px;
-        color: var(--gold2);
-      }
-      section {
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: 20px max(22px, env(safe-area-inset-right)) 50px
-          max(22px, env(safe-area-inset-left));
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        position: relative;
-      }
-      .hide {
-        display: none;
-      }
-      h1,
-      h2 {
-        font-family: "Great Vibes", cursive;
-        font-weight: 400;
-        color: var(--gold2);
-        text-shadow: 0 0 22px #ffb52e88;
-        line-height: 1.05;
-      }
-      h1 {
-        font-size: clamp(46px, 14vw, 72px);
-      }
-      h2 {
-        font-size: clamp(36px, 11vw, 54px);
-        margin-bottom: 22px;
-      }
-      .hero h1 span {
-        display: block;
-        color: var(--gold);
-        font-size: 0.8em;
-      }
-      .photo {
-        width: 100%;
-        aspect-ratio: 4/3;
-        object-fit: cover;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #5a3a10, #1b1206 70%, #7a4a10);
-        display: block;
-      }
-      img.ph {
-        position: relative;
-      }
-      img.photo {
-        transition: opacity 0.5s;
-      }
-      .btn {
-        border: 0;
-        cursor: pointer;
-        font: 500 16px Poppins;
-        padding: 15px 34px;
-        border-radius: 40px;
-        background: linear-gradient(#ffc94d, #f5a01a);
-        color: #2a1700;
-        box-shadow: 0 0 28px #ffb52e88;
-        margin-top: 22px;
-        transition: transform 0.2s;
-      }
-      .btn:hover {
-        transform: scale(1.05);
-      }
-      .btn.ghost {
-        background: none;
-        color: var(--gold2);
-        border: 1px solid var(--gold);
-        box-shadow: none;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, My Bestie!</title>
+<meta name="theme-color" content="#000000">
+<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap"></noscript>
+<script>document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},15000)</script>
+<style>
+:root{--gold:#ffb52e;--gold2:#ffd36b;--bg:#070605;--card:#14100a;--txt:#f5ecd9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--txt);font-family:Poppins,system-ui,sans-serif;font-weight:300}
+#pbg{position:fixed;left:0;top:0;z-index:0;pointer-events:none;opacity:.85;background:#000;transition:opacity 1s}
+html.intro #pbg{opacity:1}
+main{transition:opacity .8s ease}
+html.intro main{opacity:0;pointer-events:none}
+html.intro #bg{opacity:0}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;width:100%;max-width:560px;margin:0 auto;background:radial-gradient(120% 60% at 50% 100%,rgba(42,26,5,.3) 0,rgba(7,6,5,.12) 60%);}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#000c,#0000);font-family:'Great Vibes',cursive;font-size:22px;color:var(--gold2)}
+section{min-height:100vh;min-height:100svh;padding:20px max(22px,env(safe-area-inset-right)) 50px max(22px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.hide{display:none}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold2);text-shadow:0 0 22px #ffb52e88;line-height:1.05}
+h1{font-size:clamp(46px,14vw,72px)}h2{font-size:clamp(36px,11vw,54px);margin-bottom:22px}
+.hero h1 span{display:block;color:var(--gold);font-size:.8em}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:linear-gradient(135deg,#5a3a10,#1b1206 70%,#7a4a10);display:block}
+img.ph{position:relative}
+img.photo{transition:opacity .5s}
+.btn{border:0;cursor:pointer;font:500 16px Poppins;padding:15px 34px;border-radius:40px;background:linear-gradient(#ffc94d,#f5a01a);color:#2a1700;box-shadow:0 0 28px #ffb52e88;margin-top:22px;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
 
-      .hero p {
-        margin-top: 18px;
-        line-height: 1.6;
-      }
-      h1,
-      h2,
-      p,
-      small,
-      .item b,
-      .cap,
-      #pt {
-        text-shadow:
-          0 0 10px #000,
-          0 2px 14px #000;
-      }
-      h1,
-      h2 {
-        text-shadow:
-          0 0 22px #ffb52e88,
-          0 2px 12px #000;
-      }
-      .item {
-        background: #140e08cc;
-      }
-      .bar {
-        width: 80%;
-        height: 12px;
-        border: 1px solid var(--gold);
-        border-radius: 8px;
-        margin: 28px 0 12px;
-        overflow: hidden;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        width: 0;
-        background: linear-gradient(90deg, #f5a01a, #ffd36b);
-        transition: width 0.15s;
-      }
-      .gift {
-        font-size: clamp(90px, 30vw, 130px);
-        filter: drop-shadow(0 0 30px #ffb52e);
-        animation: float 3s ease-in-out infinite;
-      }
-      @keyframes float {
-        50% {
-          transform: translateY(-12px);
-        }
-      }
-      .polas {
-        position: relative;
-        width: 100%;
-        height: 300px;
-        margin: 14px 0;
-      }
-      .polas .photo {
-        position: absolute;
-        width: 48%;
-        aspect-ratio: 1;
-        border: 6px solid #f5ecd9;
-        border-radius: 3px;
-        box-shadow: 0 8px 24px #000a;
-      }
-      .polas .photo:nth-child(1) {
-        left: 0;
-        top: 10px;
-        transform: rotate(-8deg);
-      }
-      .polas .photo:nth-child(2) {
-        right: 0;
-        top: 0;
-        transform: rotate(8deg);
-      }
-      .polas .photo:nth-child(3) {
-        left: 26%;
-        top: 80px;
-        transform: rotate(-2deg);
-        z-index: 2;
-      }
-      .tl {
-        width: 100%;
-        position: relative;
-        padding-left: 26px;
-        text-align: left;
-      }
-      .tl:before {
-        content: "";
-        position: absolute;
-        left: 6px;
-        top: 10px;
-        bottom: 10px;
-        width: 2px;
-        background: var(--gold);
-      }
-      .item {
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        background: #ffffff0d;
-        border: 1px solid #ffb52e66;
-        border-radius: 14px;
-        padding: 10px;
-        margin-bottom: 16px;
-        position: relative;
-        box-shadow: 0 0 18px #ffb52e22;
-      }
-      .item:before {
-        content: "";
-        position: absolute;
-        left: -26px;
-        top: 50%;
-        width: 14px;
-        height: 14px;
-        margin-top: -7px;
-        border-radius: 50%;
-        background: var(--gold);
-        box-shadow: 0 0 12px var(--gold);
-      }
-      .item .photo {
-        width: 84px;
-        height: 84px;
-        aspect-ratio: 1;
-        flex: none;
-        border: 3px solid #f5ecd9;
-        border-radius: 6px;
-      }
-      .item b {
-        font-weight: 500;
-        display: block;
-        margin-bottom: 4px;
-      }
-      .item small {
-        opacity: 0.8;
-        font-size: 13px;
-      }
-      .grid {
-        columns: 2;
-        gap: 10px;
-        width: 100%;
-      }
-      .grid .photo {
-        border: 5px solid #f5ecd9;
-        border-radius: 2px;
-        margin-bottom: 10px;
-        box-shadow: 0 6px 16px #000a;
-        cursor: zoom-in;
-      }
-      .grid .photo:nth-child(odd) {
-        aspect-ratio: 3/4;
-      }
-      .grid .photo:nth-child(even) {
-        aspect-ratio: 1;
-      }
-      .letter {
-        width: 100%;
-        font-size: clamp(19px, 5.4vw, 26px) !important;
-        background: #e9d4a4 linear-gradient(#fff3, #0002);
-        color: #4a2f12;
-        font:
-          700 22px/1.5 Caveat,
-          cursive;
-        padding: 34px 26px;
-        text-align: left;
-        border-radius: 6px;
-        box-shadow: 0 10px 40px #000;
-        white-space: pre-line;
-      }
-      .seal {
-        width: 70px;
-        height: 70px;
-        border-radius: 50%;
-        background: radial-gradient(#c22, #600);
-        margin: -10px auto 0;
-        display: grid;
-        place-items: center;
-        font-size: 28px;
-        box-shadow: 0 4px 14px #000;
-      }
-      video {
-        width: 100%;
-        border-radius: 14px;
-        box-shadow: 0 0 30px #ffb52e44;
-        background: #000;
-      }
-      .vph {
-        aspect-ratio: 16/9;
-        display: grid;
-        place-items: center;
-        font-size: 60px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #5a3a10, #1b1206);
-      }
-      .wish {
-        width: 100%;
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        text-align: left;
-        border: 1px solid #ffb52e88;
-        border-radius: 14px;
-        padding: 14px;
-        margin-bottom: 14px;
-        background: #ffffff08;
-      }
-      .wish .photo {
-        width: 44px;
-        height: 44px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        flex: none;
-      }
-      .wish b {
-        font-weight: 500;
-        font-size: 14px;
-      }
-      .wish p {
-        font-size: 14px;
-      }
-      .box {
-        width: 220px;
-        height: 220px;
-        border: 2px solid var(--gold);
-        border-radius: 22px;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        box-shadow:
-          0 0 40px #ffb52e99,
-          inset 0 0 30px #ffb52e33;
-        font-size: 15px;
-        position: relative;
-        background: #ffb52e10;
-      }
-      .box div {
-        font-size: 56px;
-      }
-      .box.shake {
-        animation: sh 0.5s;
-      }
-      @keyframes sh {
-        25% {
-          transform: rotate(-6deg);
-        }
-        75% {
-          transform: rotate(6deg);
-        }
-      }
-      .ribbon {
-        font-size: 70px;
-        margin-bottom: -26px;
-        position: relative;
-      }
-      .slider {
-        width: 100%;
-        text-align: center;
-      }
-      .frame {
-        width: 100%;
-        height: 60vh;
-        height: min(60dvh, 680px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .frame .photo {
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-        aspect-ratio: auto;
-        object-fit: contain;
-        border: 9px solid #f5ecd9;
-        border-radius: 3px;
-        background: #f5ecd9;
-        box-shadow:
-          0 10px 36px #000,
-          0 0 40px #ffb52e44;
-      }
-      .frame .photo.ph {
-        width: 72%;
-        height: 86%;
-      }
-      .frame.in {
-        animation: sIn 0.45s ease;
-      }
-      @keyframes sIn {
-        from {
-          opacity: 0;
-          transform: translateX(var(--d));
-        }
-      }
-      .himg,
-      .eimg {
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        aspect-ratio: auto;
-        object-fit: contain;
-        margin: 20px auto 0;
-        border: 7px solid #f5ecd9;
-        border-radius: 4px;
-        box-shadow:
-          0 0 40px #ffb52e55,
-          0 10px 30px #000;
-      }
-      .himg {
-        max-height: 44vh;
-        max-height: 44dvh;
-      }
-      .eimg {
-        max-height: 50vh;
-        max-height: 50dvh;
-      }
-      .himg.ph,
-      .eimg.ph {
-        width: 70%;
-        height: 40vh;
-      }
-      .cap {
-        font:
-          700 24px Caveat,
-          cursive;
-        color: var(--gold2);
-        min-height: 34px;
-        margin-top: 14px;
-      }
-      .ctrl {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 22px;
-        margin-top: 8px;
-      }
-      .arr {
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        border: 1px solid var(--gold);
-        background: #ffb52e15;
-        color: var(--gold2);
-        font-size: 28px;
-        line-height: 1;
-        cursor: pointer;
-      }
-      .arr:hover {
-        background: #ffb52e44;
-      }
-      .dots {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .dots i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #ffb52e44;
-        cursor: pointer;
-      }
-      .dots i.on {
-        background: var(--gold);
-        box-shadow: 0 0 8px var(--gold);
-      }
-      html,
-      body {
-        overflow-x: hidden;
-        -webkit-text-size-adjust: 100%;
-      }
-      img {
-        max-width: 100%;
-      }
-      .hero p {
-        max-width: 440px;
-        font-size: clamp(14px, 4vw, 17px);
-      }
-      @media (min-width: 768px) {
-        main {
-          max-width: 680px;
-        }
-        .frame {
-          height: min(64dvh, 720px);
-        }
-        .himg {
-          max-height: 50dvh;
-        }
-      }
-      @media (max-height: 520px) {
-        section {
-          padding-top: 14px;
-          padding-bottom: 30px;
-        }
-        .frame {
-          height: 80dvh;
-        }
-        .himg,
-        .eimg {
-          max-height: 70dvh;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          animation: none !important;
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: 1s;
-      }
-      .reveal.on {
-        opacity: 1;
-        transform: none;
-      }
-      #lb {
-        position: fixed;
-        inset: 0;
-        background: #000d;
-        z-index: 20;
-        display: none;
-        place-items: center;
-      }
-      #lb.on {
-        display: grid;
-      }
-      #lb img {
-        max-width: 92%;
-        max-height: 90%;
-        border-radius: 8px;
-      }
-      #fx {
-        position: fixed;
-        inset: 0;
-        z-index: 30;
-        pointer-events: none;
-      }
-      @media (min-width: 900px) {
-        main {
-          background: none;
-          box-shadow: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="pbg"></canvas><canvas id="bg"></canvas><canvas id="fx"></canvas>
-    <main>
-      <nav><span>My Bestie ✨</span><span>☰</span></nav>
-      <div id="app"></div>
-    </main>
-    <div id="lb" onclick="this.classList.remove('on')"><img alt="" /></div>
+.hero p{margin-top:18px;line-height:1.6}
+h1,h2,p,small,.item b,.cap,#pt{text-shadow:0 0 10px #000,0 2px 14px #000}
+h1,h2{text-shadow:0 0 22px #ffb52e88,0 2px 12px #000}
+.item{background:#140e08cc}
+.bar{width:80%;height:12px;border:1px solid var(--gold);border-radius:8px;margin:28px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5a01a,#ffd36b);transition:width .15s}
+.gift{font-size:clamp(90px,30vw,130px);filter:drop-shadow(0 0 30px #ffb52e);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.polas{position:relative;width:100%;height:300px;margin:14px 0}
+.polas .photo{position:absolute;width:48%;aspect-ratio:1;border:6px solid #f5ecd9;border-radius:3px;box-shadow:0 8px 24px #000a}
+.polas .photo:nth-child(1){left:0;top:10px;transform:rotate(-8deg)}
+.polas .photo:nth-child(2){right:0;top:0;transform:rotate(8deg)}
+.polas .photo:nth-child(3){left:26%;top:80px;transform:rotate(-2deg);z-index:2}
+.tl{width:100%;position:relative;padding-left:26px;text-align:left}
+.tl:before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--gold)}
+.item{display:flex;gap:14px;align-items:center;background:#ffffff0d;border:1px solid #ffb52e66;border-radius:14px;padding:10px;margin-bottom:16px;position:relative;box-shadow:0 0 18px #ffb52e22}
+.item:before{content:"";position:absolute;left:-26px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.item .photo{width:84px;height:84px;aspect-ratio:1;flex:none;border:3px solid #f5ecd9;border-radius:6px}
+.item b{font-weight:500;display:block;margin-bottom:4px}.item small{opacity:.8;font-size:13px}
+.grid{columns:2;gap:10px;width:100%}
+.grid .photo{border:5px solid #f5ecd9;border-radius:2px;margin-bottom:10px;box-shadow:0 6px 16px #000a;cursor:zoom-in}
+.grid .photo:nth-child(odd){aspect-ratio:3/4}.grid .photo:nth-child(even){aspect-ratio:1}
+.letter{width:100%;font-size:clamp(19px,5.4vw,26px)!important;background:#e9d4a4 linear-gradient(#fff3,#0002);color:#4a2f12;font:700 22px/1.5 Caveat,cursive;padding:34px 26px;text-align:left;border-radius:6px;box-shadow:0 10px 40px #000;white-space:pre-line}
+.seal{width:70px;height:70px;border-radius:50%;background:radial-gradient(#c22,#600);margin:-10px auto 0;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 14px #000}
+video{width:100%;border-radius:14px;box-shadow:0 0 30px #ffb52e44;background:#000}
+.vph{aspect-ratio:16/9;display:grid;place-items:center;font-size:60px;border-radius:14px;background:linear-gradient(135deg,#5a3a10,#1b1206)}
+.wish{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:1px solid #ffb52e88;border-radius:14px;padding:14px;margin-bottom:14px;background:#ffffff08}
+.wish .photo{width:44px;height:44px;aspect-ratio:1;border-radius:50%;flex:none}
+.wish b{font-weight:500;font-size:14px}.wish p{font-size:14px}
+.box{width:220px;height:220px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 40px #ffb52e99,inset 0 0 30px #ffb52e33;font-size:15px;position:relative;background:#ffb52e10}
+.box div{font-size:56px}
+.box.shake{animation:sh .5s}
+@keyframes sh{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.ribbon{font-size:70px;margin-bottom:-26px;position:relative}
+.slider{width:100%;text-align:center}
+.frame{width:100%;height:60vh;height:min(60dvh,680px);display:flex;align-items:center;justify-content:center}
+.frame .photo{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain;border:9px solid #f5ecd9;border-radius:3px;background:#f5ecd9;box-shadow:0 10px 36px #000,0 0 40px #ffb52e44}
+.frame .photo.ph{width:72%;height:86%}
+.frame.in{animation:sIn .45s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(var(--d))}}
+.himg,.eimg{width:auto;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;margin:20px auto 0;border:7px solid #f5ecd9;border-radius:4px;box-shadow:0 0 40px #ffb52e55,0 10px 30px #000}
+.himg{max-height:44vh;max-height:44dvh}.eimg{max-height:50vh;max-height:50dvh}
+.himg.ph,.eimg.ph{width:70%;height:40vh}
+.cap{font:700 24px Caveat,cursive;color:var(--gold2);min-height:34px;margin-top:14px}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:8px}
+.arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#ffb52e15;color:var(--gold2);font-size:28px;line-height:1;cursor:pointer}
+.arr:hover{background:#ffb52e44}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffb52e44;cursor:pointer}.dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+.hero p{max-width:440px;font-size:clamp(14px,4vw,17px)}
+@media(min-width:768px){main{max-width:680px}.frame{height:min(64dvh,720px)}.himg{max-height:50dvh}}
+@media(max-height:520px){section{padding-top:14px;padding-bottom:30px}.frame{height:80dvh}.himg,.eimg{max-height:70dvh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.reveal{opacity:0;transform:translateY(30px);transition:1s}.reveal.on{opacity:1;transform:none}
+#lb{position:fixed;inset:0;background:#000d;z-index:20;display:none;place-items:center}#lb.on{display:grid}#lb img{max-width:92%;max-height:90%;border-radius:8px}
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+@media(min-width:900px){main{background:none;box-shadow:none}}
+</style>
+</head>
+<body>
+<canvas id="pbg"></canvas><canvas id="bg"></canvas><canvas id="fx"></canvas>
+<main>
+<nav><span>My Bestie ✨</span><span>☰</span></nav>
+<div id="app"></div>
+</main>
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 
-    <script>
-      /* ============ EDIT EVERYTHING HERE ============
+<script>
+/* ============ EDIT EVERYTHING HERE ============
    Put your photos inside the "images" folder and write the file names below. */
-      const C = {
-        friend: "My Best Friend",
-        nick: "Bestie",
-        heroText:
-          "To the one who knows all my madness, supports my crazy ideas, and still chooses to be my friend — Happy Birthday! 🎂💛",
-        hero: "images/hero.jpg",
-        /* Memories: shown one at a time. Add or remove lines freely. caption is optional. */
-        gallery: [
-          { img: "images/g1.jpg", cap: "" },
-          { img: "images/g2.jpg", cap: "" },
-          { img: "images/g3.jpg", cap: "" },
-          { img: "images/g4.jpg", cap: "" },
-          { img: "images/g5.jpg", cap: "" },
-        ],
-        letter:
-          "Dear Bestie,\n\nHappy Birthday! 🎂\n\nThank you for always being there, for all the fun, the support, the late-night talks, the stupid ideas, and a million memories.\n\nYou're not just a friend, you're family. Stay the same — crazy, kind, and amazing person you are!\n\n— Your Bro ❤️",
-        endPhoto: "images/end.jpg",
-        endText:
-          "Thank you for being in my life. Let's create many more crazy memories together! 🎉",
-      };
-      /* ============================================= */
+const C={
+  friend:"My Best Friend",
+  nick:"Bestie",
+  heroText:"To the one who knows all my madness, supports my crazy ideas, and still chooses to be my friend — Happy Birthday! 🎂💛",
+  hero:"images/hero.jpg",
+  /* Memories: shown one at a time. Add or remove lines freely. caption is optional. */
+  gallery:[
+    {img:"images/g1.jpg",cap:""},
+    {img:"images/g2.jpg",cap:""},
+    {img:"images/g3.jpg",cap:""},
+    {img:"images/g4.jpg",cap:""},
+    {img:"images/g5.jpg",cap:""}
+  ],
+  letter:"Dear Bestie,\n\nHappy Birthday! 🎂\n\nThank you for always being there, for all the fun, the support, the late-night talks, the stupid ideas, and a million memories.\n\nYou're not just a friend, you're family. Stay the same — crazy, kind, and amazing person you are!\n\n— Your Bro ❤️",
+  endPhoto:"images/end.jpg",
+  endText:"Thank you for being in my life. Let's create many more crazy memories together! 🎉"
+};
+/* ============================================= */
 
-      const im = (s, c = "", hi) =>
-        `<img class="photo ${c}" src="${s}" alt="" decoding="async" ${hi ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.removeAttribute('src');this.classList.add('ph')">`;
-      const $ = (s) => document.querySelector(s);
-      $("#app").innerHTML = `
-<section class="hero" id="s1"><h1>Happy Birthday<span>${C.friend}</span></h1>${im(C.hero, "himg", 1)}<p>${C.heroText}</p><button class="btn" id="open">🎁 Open Your Surprise →</button></section>
+const im=(s,c="",hi)=>`<img class="photo ${c}" src="${s}" alt="" decoding="async" ${hi?'fetchpriority="high"':'loading="lazy"'} onerror="this.removeAttribute('src');this.classList.add('ph')">`;
+const $=s=>document.querySelector(s);
+$('#app').innerHTML=`
+<section class="hero" id="s1"><h1>Happy Birthday<span>${C.friend}</span></h1>${im(C.hero,"himg",1)}<p>${C.heroText}</p><button class="btn" id="open">🎁 Open Your Surprise →</button></section>
 <section id="s2" class="hide"><h2>Wait… Your Surprise is Loading… 🎁</h2><div class="gift">🎁</div><div class="bar"><i id="pb"></i></div><span id="pt">0%</span></section>
 <div id="rest" class="hide">
 <section id="s5"><h2>Our Memories 📷</h2>
- <div class="slider" id="sl"><div class="frame">${im(C.gallery[0].img, "slide")}</div><p class="cap" id="cap"></p>
+ <div class="slider" id="sl"><div class="frame">${im(C.gallery[0].img,"slide")}</div><p class="cap" id="cap"></p>
  <div class="ctrl"><button class="arr" id="prev">‹</button><span id="cnt"></span><button class="arr" id="next">›</button></div>
  <div class="dots" id="dots"></div></div>
  <button class="btn" id="cont" style="display:none">Read my message 💌</button></section>
 <section id="s6"><h2 class="reveal">A Message For You 💌</h2><div class="letter reveal">${C.letter}</div><div class="seal">❤</div></section>
-<section id="s10"><h2 class="reveal">Once Again…<br>Happy Birthday<br>${C.nick}! ❤️</h2>${im(C.endPhoto, "eimg reveal")}<p class="reveal" style="margin-top:18px">${C.endText}</p><button class="btn ghost" id="again">↻ Replay the Surprise</button></section>
+<section id="s10"><h2 class="reveal">Once Again…<br>Happy Birthday<br>${C.nick}! ❤️</h2>${im(C.endPhoto,"eimg reveal")}<p class="reveal" style="margin-top:18px">${C.endText}</p><button class="btn ghost" id="again">↻ Replay the Surprise</button></section>
 </div>`;
-      const show = (id) => {
-        const e = $(id);
-        e.classList.remove("hide");
-        e.scrollIntoView({ behavior: "smooth" });
-      };
+const show=id=>{const e=$(id);e.classList.remove('hide');e.scrollIntoView({behavior:'smooth'})};
 
-      /* one-by-one memories */
-      let cur = 0;
-      const N = C.gallery.length,
-        fr = $(".frame");
-      $("#dots").innerHTML = C.gallery
-        .map((_, i) => `<i data-i="${i}"></i>`)
-        .join("");
-      function go(i, dir) {
-        cur = (i + N) % N;
-        fr.classList.remove("in");
-        fr.style.setProperty("--d", dir >= 0 ? "40px" : "-40px");
-        const g = C.gallery[cur];
-        fr.innerHTML = im(g.img, "slide");
-        void fr.offsetWidth;
-        fr.classList.add("in");
-        $("#cap").textContent = g.cap || "";
-        $("#cnt").textContent = cur + 1 + " / " + N;
-        document
-          .querySelectorAll("#dots i")
-          .forEach((d, k) => d.classList.toggle("on", k === cur));
-        $("#cont").style.display = cur === N - 1 ? "inline-block" : "none";
-      }
-      $("#next").onclick = () => go(cur + 1, 1);
-      $("#prev").onclick = () => go(cur - 1, -1);
-      document
-        .querySelectorAll("#dots i")
-        .forEach((d) => (d.onclick = () => go(+d.dataset.i, 1)));
-      let sx = 0;
-      const sl = $("#sl");
-      sl.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), {
-        passive: true,
-      });
-      sl.addEventListener("touchend", (e) => {
-        const d = e.changedTouches[0].clientX - sx;
-        if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") go(cur + 1, 1);
-        if (e.key === "ArrowLeft") go(cur - 1, -1);
-      });
-      go(0, 1);
-      const preload = () => {
-        [...C.gallery.map((g) => g.img), C.endPhoto].forEach((u, i) =>
-          setTimeout(() => {
-            const p = new Image();
-            p.decoding = "async";
-            p.src = u;
-          }, i * 250),
-        );
-      };
-      addEventListener("load", () =>
-        "requestIdleCallback" in window
-          ? requestIdleCallback(preload, { timeout: 2500 })
-          : setTimeout(preload, 1200),
-      );
+/* one-by-one memories */
+let cur=0;const N=C.gallery.length,fr=$('.frame');
+$('#dots').innerHTML=C.gallery.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+function go(i,dir){cur=(i+N)%N;fr.classList.remove('in');fr.style.setProperty('--d',dir>=0?'40px':'-40px');
+  const g=C.gallery[cur];fr.innerHTML=im(g.img,"slide");void fr.offsetWidth;fr.classList.add('in');
+  $('#cap').textContent=g.cap||"";$('#cnt').textContent=(cur+1)+" / "+N;
+  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+  $('#cont').style.display=cur===N-1?'inline-block':'none'}
+$('#next').onclick=()=>go(cur+1,1);$('#prev').onclick=()=>go(cur-1,-1);
+document.querySelectorAll('#dots i').forEach(d=>d.onclick=()=>go(+d.dataset.i,1));
+let sx=0;const sl=$('#sl');
+sl.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+sl.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1),d<0?1:-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+go(0,1);
+const preload=()=>{[...C.gallery.map(g=>g.img),C.endPhoto].forEach((u,i)=>setTimeout(()=>{const p=new Image();p.decoding='async';p.src=u},i*250))};
+addEventListener('load',()=>('requestIdleCallback' in window?requestIdleCallback(preload,{timeout:2500}):setTimeout(preload,1200)));
 
-      $("#open").onclick = () => {
-        show("#s2");
-        let p = 0;
-        const t = setInterval(() => {
-          p = Math.min(100, p + 4 + Math.ceil(Math.random() * 10));
-          $("#pb").style.width = p + "%";
-          $("#pt").textContent = p + "%";
-          if (p >= 100) {
-            clearInterval(t);
-            setTimeout(() => {
-              $("#rest").classList.remove("hide");
-              watch();
-              show("#s5");
-              boom();
-            }, 250);
-          }
-        }, 70);
-      };
-      $("#cont").onclick = () => show("#s6");
-      $("#again").onclick = () => location.reload();
-      function watch() {
-        const o = new IntersectionObserver(
-          (es) =>
-            es.forEach((e) => e.isIntersecting && e.target.classList.add("on")),
-          { threshold: 0.15 },
-        );
-        document.querySelectorAll(".reveal").forEach((x) => o.observe(x));
-      }
+$('#open').onclick=()=>{show('#s2');let p=0;const t=setInterval(()=>{p=Math.min(100,p+4+Math.ceil(Math.random()*10));$('#pb').style.width=p+'%';$('#pt').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>{$('#rest').classList.remove('hide');watch();show('#s5');boom()},250)}},70)};
+$('#cont').onclick=()=>show('#s6');
+$('#again').onclick=()=>location.reload();
+function watch(){const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});document.querySelectorAll('.reveal').forEach(x=>o.observe(x))}
 
-      /* floating gold sparkles */
-      const bg = $("#bg"),
-        x = bg.getContext("2d");
-      let P = [];
-      function rs() {
-        bg.width = innerWidth;
-        bg.height = innerHeight;
-      }
-      rs();
-      addEventListener("resize", rs);
-      for (let i = 0, n = innerWidth < 700 ? 28 : 50; i < n; i++) {
-        const r = Math.random() * 1.8 + 0.4;
-        P.push({
-          x: Math.random() * innerWidth,
-          y: Math.random() * innerHeight,
-          r,
-          s: Math.random() * 0.4 + 0.1,
-          c: `rgba(255,190,70,${(0.3 + r / 4).toFixed(2)})`,
-        });
-      }
-      (function a() {
-        if (!document.hidden) {
-          x.clearRect(0, 0, bg.width, bg.height);
-          P.forEach((p) => {
-            p.y -= p.s;
-            if (p.y < 0) {
-              p.y = bg.height;
-              p.x = Math.random() * bg.width;
-            }
-            x.fillStyle = p.c;
-            x.beginPath();
-            x.arc(p.x, p.y, p.r, 0, 7);
-            x.fill();
-          });
-        }
-        requestAnimationFrame(a);
-      })();
+/* floating gold sparkles */
+const bg=$('#bg'),x=bg.getContext('2d');let P=[];
+function rs(){bg.width=innerWidth;bg.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0,n=innerWidth<700?28:50;i<n;i++){const r=Math.random()*1.8+.4;P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r,s:Math.random()*.4+.1,c:`rgba(255,190,70,${(.3+r/4).toFixed(2)})`})}
+(function a(){if(!document.hidden){x.clearRect(0,0,bg.width,bg.height);P.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=bg.height;p.x=Math.random()*bg.width}x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(a)})();
 
-      /* confetti */
-      const fx = $("#fx"),
-        f = fx.getContext("2d");
-      function boom() {
-        fx.width = innerWidth;
-        fx.height = innerHeight;
-        const c = [...Array(120)].map(() => ({
-          x: innerWidth / 2,
-          y: innerHeight / 2,
-          vx: (Math.random() - 0.5) * 14,
-          vy: Math.random() * -14 - 2,
-          r: Math.random() * 5 + 2,
-          c: `hsl(${35 + Math.random() * 25},100%,${55 + Math.random() * 20}%)`,
-        }));
-        let n = 0;
-        (function a() {
-          f.clearRect(0, 0, fx.width, fx.height);
-          c.forEach((p) => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.35;
-            f.fillStyle = p.c;
-            f.fillRect(p.x, p.y, p.r, p.r * 1.6);
-          });
-          if (++n < 110) requestAnimationFrame(a);
-          else f.clearRect(0, 0, fx.width, fx.height);
-        })();
-      }
-    </script>
-    <script src="portrait-bg.js" defer></script>
-  </body>
+/* confetti */
+const fx=$('#fx'),f=fx.getContext('2d');
+function boom(){fx.width=innerWidth;fx.height=innerHeight;const c=[...Array(120)].map(()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-2,r:Math.random()*5+2,c:`hsl(${35+Math.random()*25},100%,${55+Math.random()*20}%)`}));let n=0;(function a(){f.clearRect(0,0,fx.width,fx.height);c.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;f.fillStyle=p.c;f.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++n<110)requestAnimationFrame(a);else f.clearRect(0,0,fx.width,fx.height)})()}
+</script>
+<script src="portrait-bg.js" defer></script>
+</body>
 </html>
