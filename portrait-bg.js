@@ -23,9 +23,9 @@
   var MORPH_START = 0.9,
     REVEAL = 2.4,
     SETTLE = MORPH_START + 3.4,
-    HOLD1 = 4.0 /* first portrait stays this long */,
+    HOLD1 = 1.5 /* first portrait stays this long (animation seconds) */,
     T2 = SETTLE + HOLD1 /* portrait 1 collapses back into the sphere */,
-    T3 = T2 + 2.4 /* sphere spins, then portrait 2 forms */,
+    T3 = T2 + 1.6 /* sphere spins, then portrait 2 forms */,
     SETTLE2 = T3 + 3.4; /* seconds */
   var W = 0,
     H = 0,
@@ -57,7 +57,8 @@
     root.classList.remove("intro");
   }
   /* portrait stays alone on screen for HOLD ms after it has fully formed, then the front page appears */
-  var HOLD = 2000 /* second portrait: 2 seconds */,
+  var TS = 2.4 /* animation speed-up so the whole intro takes ~6 s */,
+    HOLD = 1500 /* second portrait stays 1.5 s */,
     holdTimer = 0;
   function holdThenReveal() {
     if (holdTimer || revealed) return;
@@ -388,7 +389,7 @@
     }
     var dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    t += dt;
+    t += dt * TS;
     var settled = t > SETTLE2;
     if (settled) holdThenReveal();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
