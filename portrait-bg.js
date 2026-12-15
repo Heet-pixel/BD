@@ -24,8 +24,9 @@
     REVEAL = 2.4,
     SETTLE = MORPH_START + 3.4,
     HOLD1 = 4.0 /* first portrait stays this long */,
-    T2 = SETTLE + HOLD1,
-    SETTLE2 = T2 + 2.8; /* seconds */
+    T2 = SETTLE + HOLD1 /* portrait 1 collapses back into the sphere */,
+    T3 = T2 + 2.4 /* sphere spins, then portrait 2 forms */,
+    SETTLE2 = T3 + 3.4; /* seconds */
   var W = 0,
     H = 0,
     dpr = 1,
@@ -34,7 +35,7 @@
     ready = false,
     imgData = null,
     imgData2 = null;
-  var tx2, ty2, ci2, a1, a2, dly2, dur2;
+  var tx2, ty2, ci2, a1, a2, dly2, dur2, dlc, duc;
   var tx, ty, ci, gl, rnd, dly, dur, sgn, sth, syy, srr, scx, scy, ox, oy, dl2;
   var sprites = null,
     spSize = 16,
@@ -56,7 +57,7 @@
     root.classList.remove("intro");
   }
   /* portrait stays alone on screen for HOLD ms after it has fully formed, then the front page appears */
-  var HOLD = 3000 /* second portrait: 3 seconds */,
+  var HOLD = 2000 /* second portrait: 2 seconds */,
     holdTimer = 0;
   function holdThenReveal() {
     if (holdTimer || revealed) return;
@@ -271,6 +272,8 @@
     a2 = new Float32Array(N);
     dly2 = new Float32Array(N);
     dur2 = new Float32Array(N);
+    dlc = new Float32Array(N);
+    duc = new Float32Array(N);
     gl = new Uint8Array(N);
     rnd = new Float32Array(N);
     dly = new Float32Array(N);
@@ -329,8 +332,10 @@
       rnd[i] = Math.random();
       dly[i] = (ty[i] / H) * 0.7 + Math.random() * 0.5;
       dur[i] = 1.3 + Math.random() * 0.8;
-      dly2[i] = (ty2[i] / H) * 0.5 + Math.random() * 0.4;
-      dur2[i] = 1.1 + Math.random() * 0.7;
+      dly2[i] = (ty2[i] / H) * 0.7 + Math.random() * 0.5;
+      dur2[i] = 1.3 + Math.random() * 0.8;
+      dlc[i] = Math.random() * 0.5;
+      duc[i] = 0.8 + Math.random() * 0.8;
       dl2[i] = Math.random() * 0.5;
       sgn[i] = Math.random() < 0.5 ? -1 : 1;
       var yy = 1 - (2 * (i + 0.5)) / N,
@@ -355,6 +360,27 @@
     requestAnimationFrame(loop);
   }
 
+  /* sphere position of particle i (shared by both portraits) */
+  var K = {}, SX = 0, SY = 0, SS = 1, SA = 1;
+  function sph(i, g) {
+    var th = sth[i],
+      sx0 = Math.cos(th) * srr[i],
+      sz0 = Math.sin(th) * srr[i],
+      sy0 = syy[i];
+    var x1 = sx0 * K.ca + sz0 * K.sa,
+      z1 = -sx0 * K.sa + sz0 * K.ca;
+    var y1 = sy0 * K.cb - z1 * K.sb,
+      z2 = sy0 * K.sb + z1 * K.cb;
+    var pp = 1 / (1 - z2 * 0.28),
+      dep = (z2 + 1) / 2;
+    var X = K.cx + K.R * K.br * x1 * pp,
+      Y = K.cy + K.R * K.br * y1 * pp;
+    SS = (0.55 + 0.8 * dep) * pp;
+    SA = 0.3 + 0.7 * dep;
+    SX = scx[i] + (X - scx[i]) * g;
+    SY = scy[i] + (Y - scy[i]) * g;
+  }
+
   function loop(now) {
     if (document.hidden) {
       running = false;
@@ -369,11 +395,12 @@
     ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = 1;
     var ua = clamp((t - (MORPH_START + 1.8)) / 1.8, 0, 1),
-      u2 = clamp((t - T2 - 0.3) / 1.8, 0, 1);
+      uo = clamp((t - T2) / 1.0, 0, 1),
+      u2 = clamp((t - (T3 + 1.8)) / 1.8, 0, 1);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    if (under && ua > 0 && u2 < 1) {
-      ctx.globalAlpha = ua * 0.7 * (1 - u2);
+    if (under && ua > 0 && uo < 1) {
+      ctx.globalAlpha = ua * 0.7 * (1 - uo);
       ctx.drawImage(under, ux, uy, uw, uh);
     }
     if (under2 && u2 > 0) {
@@ -381,16 +408,16 @@
       ctx.drawImage(under2, ux, uy, uw, uh);
     }
     ctx.globalAlpha = 1;
-    var cx = W / 2,
-      cy = H * 0.46,
-      R = Math.min(W, H) * (W < H ? 0.36 : 0.3);
-    var ang = t * 0.85,
-      ca = Math.cos(ang),
-      sa = Math.sin(ang),
-      cb = Math.cos(0.35),
-      sb = Math.sin(0.35);
-    var breathe = 1 + Math.sin(t * 1.6) * 0.025,
-      pa = 1,
+    var ang = t * 0.85;
+    K.ca = Math.cos(ang);
+    K.sa = Math.sin(ang);
+    K.cb = Math.cos(0.35);
+    K.sb = Math.sin(0.35);
+    K.cx = W / 2;
+    K.cy = H * 0.46;
+    K.R = Math.min(W, H) * (W < H ? 0.36 : 0.3);
+    K.br = 1 + Math.sin(t * 1.6) * 0.025;
+    var pa = 1,
       i,
       rp = ptr.on ? (Math.min(W, H) < 700 ? 55 : 80) : 0,
       rp2 = rp * rp,
@@ -400,44 +427,82 @@
         y,
         s = 1,
         al = 1,
-        c = ci[i];
+        c = ci[i],
+        steady = 0,
+        e,
+        dx,
+        dy,
+        sw;
       var m = clamp((t - MORPH_START - dly[i]) / dur[i], 0, 1);
-      var m2 = clamp((t - T2 - dly2[i]) / dur2[i], 0, 1);
-      if (m >= 1 && m2 < 1) {
-        var sx1 = tx[i],
-          sy1 = ty[i];
-        if (m2 > 0) {
-          var e2 = ease(m2),
-            dx2 = tx2[i] - sx1,
-            dy2 = ty2[i] - sy1,
-            sw2 = Math.sin(Math.PI * e2) * 0.28 * sgn[i];
-          x = sx1 + dx2 * e2 - dy2 * sw2;
-          y = sy1 + dy2 * e2 + dx2 * sw2;
-          al = a1[i] + (a2[i] - a1[i]) * e2;
-          if (e2 > 0.5) c = ci2[i];
-        } else {
-          x = sx1 + ox[i];
-          y = sy1 + oy[i];
+      var mc = clamp((t - T2 - dlc[i]) / duc[i], 0, 1);
+      var m2 = clamp((t - T3 - dly2[i]) / dur2[i], 0, 1);
+      if (mc <= 0) {
+        if (m >= 1) {
+          x = tx[i] + ox[i];
+          y = ty[i] + oy[i];
           al = a1[i];
+          steady = 1;
+        } else {
+          var g = easeOut(clamp((t - dl2[i]) / 1.2, 0, 1));
+          sph(i, g);
+          s = SS;
+          al = SA;
+          if (m > 0) {
+            e = ease(m);
+            dx = tx[i] - SX;
+            dy = ty[i] - SY;
+            sw = Math.sin(Math.PI * e) * 0.28 * sgn[i];
+            x = SX + dx * e - dy * sw;
+            y = SY + dy * e + dx * sw;
+            s = s + (1 - s) * e;
+            al = al + (a1[i] - al) * e;
+          } else {
+            x = SX;
+            y = SY;
+          }
+          al *= g;
         }
       } else if (m2 >= 1) {
         x = tx2[i] + ox[i];
         y = ty2[i] + oy[i];
         al = a2[i];
         c = ci2[i];
+        steady = 1;
+      } else {
+        /* portrait 1 -> back into the sphere -> portrait 2 */
+        sph(i, 1);
+        c = mc > 0.5 ? ci2[i] : ci[i];
+        if (m2 > 0) {
+          e = ease(m2);
+          dx = tx2[i] - SX;
+          dy = ty2[i] - SY;
+          sw = Math.sin(Math.PI * e) * 0.28 * sgn[i];
+          x = SX + dx * e - dy * sw;
+          y = SY + dy * e + dx * sw;
+          s = SS + (1 - SS) * e;
+          al = SA + (a2[i] - SA) * e;
+          c = ci2[i];
+        } else {
+          e = ease(mc);
+          dx = SX - tx[i];
+          dy = SY - ty[i];
+          sw = Math.sin(Math.PI * e) * 0.28 * sgn[i];
+          x = tx[i] + dx * e - dy * sw;
+          y = ty[i] + dy * e + dx * sw;
+          s = 1 + (SS - 1) * e;
+          al = a1[i] + (SA - a1[i]) * e;
+        }
       }
-      if (m >= 1) {
-        if (m2 <= 0 || m2 >= 1) {
-          if (rp) {
-            var ddx = x - ptr.x,
-              ddy = y - ptr.y,
-              d2 = ddx * ddx + ddy * ddy;
-            if (d2 < rp2 && d2 > 1) {
-              var dd = Math.sqrt(d2),
-                f = (1 - dd / rp) * 9;
-              ox[i] += (ddx / dd) * f;
-              oy[i] += (ddy / dd) * f;
-            }
+      if (steady) {
+        if (rp) {
+          var ddx = x - ptr.x,
+            ddy = y - ptr.y,
+            d2 = ddx * ddx + ddy * ddy;
+          if (d2 < rp2 && d2 > 1) {
+            var dd = Math.sqrt(d2),
+              f = (1 - dd / rp) * 9;
+            ox[i] += (ddx / dd) * f;
+            oy[i] += (ddy / dd) * f;
           }
         }
         if (ox[i] !== 0 || oy[i] !== 0) {
@@ -449,37 +514,8 @@
           } else moving = 1;
         }
       } else {
-        var th = sth[i],
-          sx0 = Math.cos(th) * srr[i],
-          sz0 = Math.sin(th) * srr[i],
-          sy0 = syy[i];
-        var x1 = sx0 * ca + sz0 * sa,
-          z1 = -sx0 * sa + sz0 * ca;
-        var y1 = sy0 * cb - z1 * sb,
-          z2 = sy0 * sb + z1 * cb;
-        var pp = 1 / (1 - z2 * 0.28),
-          dep = (z2 + 1) / 2;
-        var X = cx + R * breathe * x1 * pp,
-          Y = cy + R * breathe * y1 * pp;
-        s = (0.55 + 0.8 * dep) * pp;
-        al = 0.3 + 0.7 * dep;
-        var g = easeOut(clamp((t - dl2[i]) / 1.2, 0, 1));
-        X = scx[i] + (X - scx[i]) * g;
-        Y = scy[i] + (Y - scy[i]) * g;
-        if (m > 0) {
-          var e = ease(m),
-            dx = tx[i] - X,
-            dy = ty[i] - Y,
-            sw = Math.sin(Math.PI * e) * 0.28 * sgn[i];
-          x = X + dx * e - dy * sw;
-          y = Y + dy * e + dx * sw;
-          s = s + (1 - s) * e;
-          al = al + (a1[i] - al) * e;
-        } else {
-          x = X;
-          y = Y;
-        }
-        al *= g;
+        ox[i] = 0;
+        oy[i] = 0;
       }
       if (al <= 0.01) continue;
       if (Math.abs(al - pa) > 0.03) {
@@ -490,7 +526,7 @@
       ctx.drawImage(sprites[gl[i] * LEVELS + c], x - z / 2, y - z / 2, z, z);
     }
     ctx.globalAlpha = 1;
-    /* keep animating while the portraits morph; once the 2nd one has formed it stays as a still image */
+    /* keep animating until portrait 2 has formed; then it stays as a still image */
     if (!settled || ptr.on || moving) {
       requestAnimationFrame(loop);
     } else {
