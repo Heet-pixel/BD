@@ -57,7 +57,7 @@
     root.classList.remove("intro");
   }
   /* portrait stays alone on screen for HOLD ms after it has fully formed, then the front page appears */
-  var TS = 1.66 /* animation speed: lower = slower. Whole intro takes ~8 s */,
+  var TS = 1.35 /* animation speed: lower = slower. Whole intro takes ~9.5 s */,
     HOLD = 1500 /* second portrait stays 1.5 s */,
     holdTimer = 0;
   function holdThenReveal() {
